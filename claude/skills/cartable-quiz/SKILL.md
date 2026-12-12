@@ -5,7 +5,8 @@ description: Quiz de révision sur les fiches de cours (cartable). À utiliser q
 
 # Quiz
 
-Français simple. Commandes à lancer depuis `{DEPOT}` : `cartable --config {CONFIG} <commande>`.
+Français simple. Partout ci-dessous, « cartable » veut dire cette commande complète :
+`{CARTABLE}`
 Ne lis aucun autre fichier : tout ce qu'il faut est dans la sortie des commandes.
 
 ## Il demande seulement ce qu'il doit revoir

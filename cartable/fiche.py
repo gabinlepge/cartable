@@ -214,5 +214,6 @@ def creer(cfg, fichier_json, apercu=None):
         json.dump(c, f, ensure_ascii=False, indent=1)
     relecture = controler(fiche, corrige, c, gab)
     return (1 if relecture["problemes"] else 0), json.dumps(
-        {"fiche": str(fiche), "corrige": str(corrige), "relecture": relecture, "avertissements": erreurs},
+        {"fiche": str(fiche), "corrige": str(corrige), "relecture": relecture, "avertissements": erreurs,
+         "note": "« titres » ne liste que les grandes parties ; les sous-parties (vocabulaire…) sont dans la fiche."},
         ensure_ascii=False, indent=1)

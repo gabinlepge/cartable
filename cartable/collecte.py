@@ -49,7 +49,7 @@ def collecter(cfg, force=False):
     lundi = (maintenant - timedelta(days=maintenant.weekday())).replace(hour=0, minute=0, second=0, microsecond=0)
     limite = f"{maintenant - timedelta(days=cfg.regles['anciennete_max_jours']):%Y-%m-%d}"
     s, registre, problemes = lire_semaine(cfg, semaine), Registre(cfg), []
-    ranges, doublons, anciens, passes, a_venir, devoirs = [], 0, 0, [], [], []
+    ranges, doublons, anciens, passes, a_venir, devoirs, pannes = [], 0, 0, [], [], [], 0
 
     with tempfile.TemporaryDirectory() as tmp:
         for c in charger(cfg):
@@ -75,6 +75,7 @@ def collecter(cfg, force=False):
                 if hasattr(c, "a_faire"):
                     ajouter(s["a_faire"], c.a_faire())
             except Exception as e:  # un connecteur en panne ne bloque pas les autres
+                pannes += 1
                 problemes.append(f"connecteur {c.nom} : {e}")
 
     ajouter(s["nouveaux_cours"], ranges)
@@ -97,11 +98,13 @@ def collecter(cfg, force=False):
     ajouter(s["anomalies"], ecarts + problemes)
     ecrire_semaine(cfg, s)
 
-    cfg.journal("COLLECTE" + (" avec problèmes" if problemes else ""),
+    if pannes:  # une source n'a pas répondu : on ne clôturera pas, le créneau suivant réessaiera
+        notifier.etat(cfg, "echec", semaine)
+    cfg.journal("ÉCHEC (source en panne, à réessayer)" if pannes else "COLLECTE" + (" avec problèmes" if problemes else ""),
                 [f"{len(ranges)} cours rangé(s), {doublons} doublon(s), {anciens} ignoré(s) car trop anciens"]
                 + [f"rangé : {c['chemin']}" for c in ranges] + [f"problème : {p}" for p in problemes])
     return {"semaine": semaine, "ranges": [c["chemin"] for c in ranges], "doublons": doublons,
-            "ignores_trop_anciens": anciens, "problemes": problemes, "fiches_a_faire": a_ficher(cfg)["total"]}
+            "ignores_trop_anciens": anciens, "problemes": problemes, "sources_en_panne": pannes, "fiches_a_faire": a_ficher(cfg)["total"]}
 
 
 def a_ficher(cfg):

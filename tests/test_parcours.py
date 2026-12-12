@@ -175,3 +175,13 @@ def test_exemple_du_depot(tmp_path, monkeypatch, capsys):
     with pytest.raises(SystemExit) as e:
         main(["verifier"])
     assert e.value.code == 0
+
+
+def test_source_en_panne_pas_de_cloture_et_relance_possible(faire_cfg, tmp_path, sans_reseau, capsys):
+    cfg = faire_cfg('[[connecteurs]]\ntype = "ical"\nsource = "absent.ics"\n')
+    main(["--config", str(cfg.chemin), "hebdo"])
+    assert "non clôturée" in capsys.readouterr().out and not cfg.deja_fait(cfg.semaine())
+    assert ("-etat", f"echec {cfg.semaine()}") in sans_reseau and "ÉCHEC" in (cfg.suivi / "journal.md").read_text(encoding="utf-8")
+    (tmp_path / "absent.ics").write_text("BEGIN:VCALENDAR\nEND:VCALENDAR\n", encoding="utf-8")  # la source revient
+    main(["--config", str(cfg.chemin), "hebdo"])
+    assert cfg.deja_fait(cfg.semaine())

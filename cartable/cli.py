@@ -57,8 +57,9 @@ def consignes(cfg, a):
     print("- *Mot entre astérisques* = italique.")
     print("- Quiz : " + ("questions de calcul autorisées." if r["calculs_dans_quiz"] else "JAMAIS de question de calcul."))
     print("- Exercices sur papier : " + ("recopie l'énoncé avec sa page." if r["exercices_papier"] == "recopier" else
-          "ne les recopie pas et ne les résous pas ; une ligne sans page qui renvoie au classeur "
-          "(« Dans ton classeur de <matière> : la feuille « <titre> » reçue le JJ/MM. »)."))
+          "ne les recopie pas et ne les résous pas ; dans la section des exercices, une ligne sans page qui renvoie "
+          "au classeur (« Dans ton classeur de <matière> : l'exercice 2 de ce cours. »). "
+          "N'invente ni titre de feuille ni date : seulement ce que le document dit."))
     if f.get("consignes"):
         print(f"\n## Propre à la filière\n{f['consignes'].strip()}")
     print("\n## Gabarits (champ \"gabarit\" du JSON)")
@@ -70,6 +71,7 @@ def consignes(cfg, a):
                      "exercices": '[{"texte": "…"} ou {"page": 3, "citation": "…", "texte": "…"}, …]'}[s["type"]]
             print(f"- sections.{s['cle']} ({s['titre']}{', obligatoire' if s.get('obligatoire') else ''}) : {forme}"
                   + (f" — {s['aide']}" if s.get("aide") else ""))
+    print("\n« date » et « source » : ceux donnés par a-ficher. « prof » : vide s'il n'est pas dans le document.")
     print('\n## Squelette\n{"gabarit": "cours", "titre": "…", "matiere": "<dossier de la matière>", "prof": "", "date": "AAAA-MM-JJ",\n'
           ' "source": "<chemin donné par a-ficher>", "sections": {…},\n'
           ' "quiz": [{"q": "…", "type": "cours|vocabulaire", "reponse": "…", "pourquoi": "…", "page": 3, "citation": "…"}]}')
@@ -99,7 +101,8 @@ def planification(cfg, a):
               f'/TN "cartable {c.replace(":", "h")}" /TR "{py} -m cartable --config {conf} hebdo"\n')
     print("2) Avec Claude (fiches comprises) : crée une tâche programmée dans l'appli Claude avec cet horaire")
     print("   cron : " + "  et  ".join(f"{minute} {','.join(hs)} * * {cron_jour}" for minute, hs in par_minute.items()))
-    print(f"   texte : Lis {RACINE / 'claude' / 'PROCEDURE.md'} et suis-le à la lettre. Config : {conf}\n")
+    print(f"   texte : Lis {RACINE / 'claude' / 'PROCEDURE.md'} et suis-le à la lettre. "
+          f'La commande cartable est : "{py}" -m cartable --config "{conf}"\n')
     print("3) Rappel si l'ordinateur est éteint (GitHub Actions de ton fork, voir README) :")
     print(f"   variables : CARTABLE_RAPPEL=oui  CARTABLE_JOUR={jour}  CARTABLE_HEURES={heures}  CARTABLE_FUSEAU={cfg.fuseau.key}")
     print("   secret    : CARTABLE_NTFY_CANAL = le canal de secrets.toml")
@@ -109,7 +112,9 @@ def hebdo(cfg, a):
     """Collecte puis clôture, pour un planificateur sans Claude. Les fiches se font ensuite, à la demande."""
     res = collecte.collecter(cfg)
     montrer(res)
-    if "ranges" in res:
+    if res.get("sources_en_panne"):
+        print("Une source n'a pas répondu : semaine non clôturée, le prochain créneau réessaiera.")
+    elif "ranges" in res:
         montrer(collecte.cloturer(cfg))
 
 
@@ -148,7 +153,8 @@ def installer_skills(cfg, a):
             print(f"déjà là, non écrasé : {dest}")
             continue
         dest.parent.mkdir(parents=True, exist_ok=True)
-        dest.write_text(src.read_text(encoding="utf-8").replace("{DEPOT}", str(RACINE)).replace("{CONFIG}", str(cfg.chemin)),
+        dest.write_text(src.read_text(encoding="utf-8").replace("{DEPOT}", str(RACINE))
+                        .replace("{CARTABLE}", f'"{sys.executable}" -m cartable --config "{cfg.chemin}"'),
                         encoding="utf-8")
         print(f"installé : {dest}")
 
