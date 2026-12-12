@@ -1,0 +1,11 @@
+# Bachelor universitaire de technologie (BUT, en IUT). Le programme est découpé en « ressources » (les cours,
+# codées R1.01, R1.02…) et en SAÉ (situations d'apprentissage et d'évaluation, des projets), plus un portfolio.
+herite = "generique"
+nom = "BUT (IUT)"
+description = "Ressources et SAÉ par semestre, portfolio, stage ou alternance."
+dossiers = ["S1/Ressources", "S1/SAE", "Portfolio", "Stage - Alternance"]
+mots_cles_evaluations = ["ds", "devoir surveillé", "contrôle", "soutenance", "rendu", "évaluation", "tp noté"]
+consignes = """
+Garde le code de la ressource (R1.01…) dans le titre s'il est dans le document.
+Un sujet de SAÉ ou de TP : gabarit « exercices » (on ne résout pas le projet, on liste ce qui est demandé et pour quand).
+"""

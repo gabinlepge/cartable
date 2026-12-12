@@ -1,0 +1,12 @@
+# Classes préparatoires (CPGE). Par matière : cours, TD, devoirs maison (DM), devoirs surveillés (DS)
+# et colles (interrogations orales chaque semaine, d'après un programme de colle).
+herite = "generique"
+nom = "Classe préparatoire (CPGE)"
+description = "Cours, TD, DM, DS et colles par matière ; programme de colle de la semaine."
+dossiers = ["Matiere 1/Cours", "Matiere 1/TD", "Matiere 1/DM-DS", "Matiere 1/Colles", "Concours/Annales", "Concours/Rapports de jury"]
+mots_cles_evaluations = ["ds", "devoir surveillé", "colle", "khôlle", "concours blanc", "dm", "oral"]
+consignes = """
+Énoncés des définitions et des théorèmes mot pour mot, avec leurs hypothèses.
+Un programme de colle : mets dans « Points à revoir » ce qui peut être demandé en question de cours.
+Une feuille de TD, un DM ou un DS : gabarit « exercices ».
+"""

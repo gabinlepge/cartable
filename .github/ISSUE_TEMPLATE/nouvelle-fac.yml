@@ -1,0 +1,38 @@
+name: Nouvelle fac ou nouvel ENT
+description: Ton établissement n'est pas couvert, ou un connecteur ne marche pas chez toi
+title: "[fac] "
+labels: ["connecteur"]
+body:
+  - type: markdown
+    attributes:
+      value: "⚠️ Ne colle jamais de mot de passe, de jeton, d'adresse iCal personnelle ni de capture avec ton nom."
+  - type: input
+    id: etablissement
+    attributes: { label: "Établissement", placeholder: "Université de …, IUT de …, CFA …" }
+    validations: { required: true }
+  - type: dropdown
+    id: plateforme
+    attributes:
+      label: Plateforme où sont tes cours
+      options: [Moodle, "Net-YParéo", Pronote, "ENT maison", Autre]
+    validations: { required: true }
+  - type: dropdown
+    id: connexion
+    attributes:
+      label: Comment tu te connectes
+      options: ["CAS / SSO de l'université", "Identifiant propre à la plateforme", "Je ne sais pas"]
+  - type: input
+    id: edt
+    attributes: { label: "Emploi du temps", placeholder: "ADE, Hyperplanning, Celcat… Y a-t-il un bouton « export iCal » ?" }
+  - type: textarea
+    id: essai
+    attributes:
+      label: Ce que tu as essayé
+      description: "Le résultat de « cartable verifier » (sans secret) et ce qui bloque."
+  - type: checkboxes
+    id: aide
+    attributes:
+      label: Tu peux aider ?
+      options:
+        - label: Je peux tester un connecteur sur mon compte
+        - label: Je peux écrire le connecteur (voir docs/connecteurs.md)

@@ -1,0 +1,45 @@
+# Deuxième cycle des études de médecine (DFASM, « externat »), après la réforme R2C.
+# Le programme national est une liste d'items, avec des connaissances de rang A (à maîtriser par tous)
+# et de rang B (plus spécialisées). Épreuves nationales : EDN (connaissances) et ECOS (examens cliniques
+# objectifs et structurés). Référence : programme publié au Journal officiel et fiches LiSA de ta faculté (UNESS).
+herite = "generique"
+nom = "Médecine : externat (DFASM, R2C)"
+description = "Un dossier par discipline, fiches par item avec rang A / rang B, préparation EDN et ECOS."
+# Les disciplines ne sont que des exemples : garde celles de ton année.
+dossiers = [
+  "Disciplines/Cardiologie", "Disciplines/Pneumologie", "Disciplines/Hepato-gastro-enterologie",
+  "LCA", "ECOS/Stations", "ECOS/Grilles", "EDN/Annales", "Stages",
+]
+mots_cles_evaluations = ["edn", "ecos", "partiel", "examen", "conférence", "lca", "épreuve"]
+consignes = """
+Un cours qui traite un item du programme : gabarit « item ». Range chaque connaissance en rang A ou rang B
+SEULEMENT si le document l'indique ; sinon mets-la dans « L'essentiel » et signale que le rang n'est pas précisé.
+Ne donne ni posologie ni seuil qui ne soit pas écrit dans le document.
+Une station ou une grille d'ECOS : gabarit « ecos ». Quiz : questions courtes de connaissances, type « cours ».
+"""
+
+[gabarits.item]
+quand = "un cours qui traite un item du programme (rang A / rang B)"
+quiz_min = 5
+quiz_max = 10
+sections = [
+  { cle = "essentiel", titre = "L'essentiel", type = "points", obligatoire = true, aide = "numéro et intitulé de l'item s'ils sont dans le document" },
+  { cle = "rang_a", titre = "Rang A", type = "points", aide = "uniquement ce que le document marque rang A" },
+  { cle = "rang_b", titre = "Rang B", type = "points", aide = "uniquement ce que le document marque rang B" },
+  { cle = "situations", titre = "Situations de départ liées", type = "points", aide = "celles citées par le document" },
+  { cle = "pieges", titre = "Pièges et confusions", type = "points" },
+  { cle = "points_douteux", titre = "⚠ Points douteux ou incomplets dans le document", type = "renvois", intro = "Non complétés de tête : vérifie dans le référentiel du collège." },
+  { cle = "a_relire", titre = "À relire", type = "renvois", vide = "Rien à relire en particulier." },
+  { cle = "points_a_revoir", titre = "Points à revoir", type = "points", obligatoire = true },
+]
+
+[gabarits.ecos]
+quand = "une station ou une grille d'ECOS"
+quiz_min = 3
+quiz_max = 6
+sections = [
+  { cle = "essentiel", titre = "La situation", type = "points", obligatoire = true, aide = "contexte, consigne à l'étudiant, durée" },
+  { cle = "attendus", titre = "Ce que la grille attend", type = "renvois", obligatoire = true, aide = "les éléments notés, cités" },
+  { cle = "communication", titre = "Communication et attitude", type = "points" },
+  { cle = "points_a_revoir", titre = "Points à revoir", type = "points", obligatoire = true },
+]

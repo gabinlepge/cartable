@@ -1,0 +1,36 @@
+{
+ "gabarit": "cours",
+ "titre": "La photosynthèse",
+ "matiere": "Biologie",
+ "date": "2026-01-12",
+ "source": "Biologie/2026-01-12_la-photosynthese.pdf",
+ "sections": {
+  "essentiel": [
+   "La photosynthèse transforme l'énergie lumineuse en énergie chimique, dans les chloroplastes.",
+   "Bilan : dioxyde de carbone + eau + lumière donnent du glucose et du dioxygène.",
+   "Deux phases : la phase claire (thylakoïdes, produit de l'ATP) et la phase sombre (cycle de Calvin, dans le stroma)."
+  ],
+  "vocabulaire": [
+   ["Chlorophylle", "pigment qui capte la lumière (p. 1)."],
+   ["Stomates", "ouvertures qui laissent entrer le dioxyde de carbone dans la feuille (p. 2)."]
+  ],
+  "a_relire": [
+   {"page": 1, "citation": "Bilan : dioxyde de carbone + eau + lumière", "texte": "Le bilan de la photosynthèse."},
+   {"page": 2, "citation": "le cycle de Calvin fixe le carbone", "texte": "Les deux phases et où elles ont lieu."}
+  ],
+  "a_refaire": [
+   {"texte": "Dans ton classeur de Biologie : le schéma du chloroplaste distribué en cours (exercice 1). Refais la légende sur papier."}
+  ],
+  "points_a_revoir": [
+   "Savoir écrire le bilan de la photosynthèse.",
+   "Ne pas confondre phase claire (thylakoïdes) et phase sombre (stroma)."
+  ]
+ },
+ "quiz": [
+  {"q": "Dans quel organite a lieu la photosynthèse ?", "type": "cours", "reponse": "Dans les chloroplastes.", "pourquoi": "C'est écrit dès la première page.", "page": 1, "citation": "dans les chloroplastes"},
+  {"q": "Comment s'appelle le pigment qui capte la lumière ?", "type": "vocabulaire", "reponse": "La chlorophylle.", "pourquoi": "Définition du cours.", "page": 1, "citation": "s'appelle la chlorophylle"},
+  {"q": "Que produit la photosynthèse ?", "type": "cours", "reponse": "Du glucose et du dioxygène.", "pourquoi": "C'est le bilan.", "page": 1, "citation": "donnent du glucose et du dioxygène"},
+  {"q": "Où a lieu la phase claire ?", "type": "cours", "reponse": "Dans les thylakoïdes.", "pourquoi": "La phase claire produit de l'ATP dans les thylakoïdes.", "page": 2, "citation": "elle a lieu dans les thylakoïdes"},
+  {"q": "À quoi servent les stomates ?", "type": "vocabulaire", "reponse": "À laisser entrer le dioxyde de carbone dans la feuille.", "pourquoi": "Définition du cours.", "page": 2, "citation": "Les stomates laissent entrer le dioxyde de carbone"}
+ ]
+}

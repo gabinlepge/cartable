@@ -1,0 +1,12 @@
+# Première année d'accès santé (PASS ou L.AS). Des UE, des cours magistraux denses, des épreuves surtout en QCM,
+# et souvent un tutorat (colles, annales). Les intitulés d'UE changent d'une faculté à l'autre : adapte-les.
+herite = "generique"
+nom = "Médecine : PASS / L.AS"
+description = "Un dossier par UE, entraînement de type QCM, tutorat et annales."
+dossiers = ["UE 1", "UE 2", "UE 3", "Mineure ou licence", "Tutorat/Colles", "Tutorat/Annales", "Oral"]
+mots_cles_evaluations = ["concours", "partiel", "examen", "colle", "épreuve", "oral", "concours blanc"]
+consignes = """
+Les épreuves sont surtout des QCM : écris le quiz sous forme d'affirmations à juger vraies ou fausses, type « qcm »,
+avec la correction de chaque affirmation fausse dans « pourquoi ».
+Garde les valeurs, les unités et les noms exacts du cours ; signale toute contradiction entre deux diapos.
+"""

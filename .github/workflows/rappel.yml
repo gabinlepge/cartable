@@ -1,0 +1,22 @@
+# Rappel « allume ton ordinateur » quand la récup de la semaine n'est pas faite. Ne tourne que dans TON fork,
+# et seulement si tu as créé la variable CARTABLE_RAPPEL = oui (Settings > Secrets and variables > Actions).
+name: rappel
+on:
+  schedule:
+    - cron: "50 * * * *"   # chaque heure ; le script ne fait quelque chose que le bon jour, aux bonnes heures
+  workflow_dispatch:
+jobs:
+  rappel:
+    if: vars.CARTABLE_RAPPEL == 'oui'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m cartable.rappel
+        env:
+          CARTABLE_NTFY_CANAL: ${{ secrets.CARTABLE_NTFY_CANAL }}
+          CARTABLE_JOUR: ${{ vars.CARTABLE_JOUR }}
+          CARTABLE_HEURES: ${{ vars.CARTABLE_HEURES }}
+          CARTABLE_FUSEAU: ${{ vars.CARTABLE_FUSEAU }}

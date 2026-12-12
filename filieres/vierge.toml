@@ -1,0 +1,26 @@
+# Modèle vierge : copie ce fichier (ex. ma-filiere.toml, à côté de ton config.toml), remplis-le,
+# puis mets  filiere = "ma-filiere.toml"  dans config.toml. Aucun code à toucher.
+herite = "generique"     # tu gardes les gabarits « cours » et « exercices » ; ce que tu écris ici les complète ou les remplace
+nom = "Ma filière"
+description = ""
+
+# Ton arborescence, créée par « cartable init ». Exemple : ["S1/Matière A/CM", "S1/Matière A/TD", "Annales"]
+dossiers = []
+
+# Les mots de TON emploi du temps qui veulent dire « évaluation ».
+mots_cles_evaluations = ["examen", "partiel", "contrôle"]
+
+# Deux ou trois phrases pour Claude : ce qui compte dans tes fiches. Court = moins de quota.
+consignes = """
+"""
+
+# Un gabarit en plus (facultatif). Décommente et adapte.
+# [gabarits.mon_gabarit]
+# quand = "quand l'utiliser"
+# quiz_min = 5
+# quiz_max = 10
+# sections = [
+#   { cle = "essentiel", titre = "L'essentiel", type = "points", obligatoire = true },
+#   { cle = "ma_section", titre = "Ma section", type = "points", aide = "ce que Claude doit y mettre" },
+#   { cle = "a_relire", titre = "À relire", type = "renvois", vide = "Rien à relire." },
+# ]

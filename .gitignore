@@ -1,0 +1,12 @@
+# Tout ce qui est personnel reste chez toi
+config.toml
+secrets.toml
+*.local.toml
+/ma-*.toml
+/demo-cours/
+# Python
+__pycache__/
+*.egg-info/
+.venv/
+.pytest_cache/
+.DS_Store

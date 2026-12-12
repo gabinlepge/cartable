@@ -1,0 +1,11 @@
+# BTS et BTSA (y compris en alternance). Un dossier par matière ou par module, des CCF en cours d'année.
+herite = "generique"
+nom = "BTS / BTSA"
+description = "Matières générales + enseignement professionnel, CCF, stage ou alternance."
+dossiers = ["Culture generale", "Langue vivante", "Enseignement professionnel", "CCF", "Stage - Alternance", "Epreuves terminales"]
+mots_cles_evaluations = ["ccf", "contrôle", "évaluation", "oral", "épreuve", "bts blanc"]
+consignes = """
+Vocabulaire professionnel exact ; les gestes et les règles de sécurité vont dans « L'essentiel ».
+Si le cours prépare un CCF ou une épreuve, dis-le dans « Points à revoir ».
+Noms latins des végétaux et des animaux en italique (*Genre espèce*).
+"""

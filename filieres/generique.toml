@@ -1,0 +1,45 @@
+# Filière générique : le socle dont héritent toutes les autres. Marche pour n'importe quelles études.
+nom = "Générique"
+description = "Un dossier par matière, une fiche en cinq parties par cours."
+
+# Dossiers créés par « cartable init ». Les dossiers de matière se créent tout seuls au premier cours rangé.
+dossiers = []
+
+# Mots qui signalent une évaluation dans l'emploi du temps (elle remonte dans « À faire » du récap).
+mots_cles_evaluations = ["examen", "partiel", "contrôle", "évaluation", "devoir surveillé", "oral"]
+
+# Quelques phrases données à Claude quand il écrit une fiche. Reste court : chaque ligne coûte du quota.
+consignes = ""
+
+# --- Gabarits de fiche -------------------------------------------------------------------------------
+# Types de section : "points" (liste de phrases), "definitions" (terme + définition),
+# "renvois" (page + citation vérifiée + texte), "exercices" (comme renvois, mais la page est facultative).
+# « vide » : texte affiché quand la section est vide (sans lui, une section vide n'apparaît pas).
+# « niveau = 2 » : sous-partie de la section précédente.
+
+[gabarits.cours]
+quand = "un cours (gabarit par défaut)"
+quiz_min = 5
+quiz_max = 10
+sections = [
+  { cle = "essentiel", titre = "L'essentiel", type = "points", obligatoire = true },
+  { cle = "vocabulaire", titre = "Vocabulaire", type = "definitions", niveau = 2 },
+  { cle = "points_douteux", titre = "⚠ Points douteux ou incomplets dans le document", type = "renvois", niveau = 2, intro = "Non complétés de tête : demande au prof." },
+  { cle = "a_relire", titre = "À relire", type = "renvois", vide = "Rien à relire en particulier." },
+  { cle = "a_refaire", titre = "À refaire", type = "exercices", vide = "Pas d'exercice dans ce cours." },
+  { cle = "points_a_revoir", titre = "Points à revoir", type = "points", obligatoire = true, intro = "Ce qui est le plus probable en contrôle." },
+]
+
+[gabarits.exercices]
+quand = "une feuille qui ne contient que des exercices, sans cours : on ne garde que le vocabulaire"
+quiz_min = 3
+quiz_max = 10
+ou_relire = "classeur"   # le corrigé et 00-A-REVOIR renvoient au classeur, pas au fichier
+sections = [
+  { cle = "essentiel", titre = "L'essentiel", type = "points", obligatoire = true },
+  { cle = "vocabulaire", titre = "Vocabulaire", type = "definitions", niveau = 2 },
+  { cle = "points_douteux", titre = "⚠ Points douteux ou incomplets dans le document", type = "renvois", niveau = 2, intro = "Non complétés de tête : demande au prof." },
+  { cle = "a_relire", titre = "À relire", type = "renvois", vide = "Rien à relire : c'est une feuille d'exercices, sans cours." },
+  { cle = "a_refaire", titre = "À refaire", type = "exercices", obligatoire = true },
+  { cle = "points_a_revoir", titre = "Points à revoir", type = "points", obligatoire = true },
+]

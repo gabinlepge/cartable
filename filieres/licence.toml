@@ -1,0 +1,11 @@
+# Licence générale (sciences, lettres, sciences humaines, économie-gestion…). Des UE par semestre,
+# chacune avec des CM, des TD et parfois des TP ; contrôle continu et partiels.
+herite = "generique"
+nom = "Licence (CM / TD / TP)"
+description = "Un dossier par UE et par semestre, avec CM, TD et TP séparés."
+dossiers = ["S1/UE 1/CM", "S1/UE 1/TD", "S1/UE 2/CM", "S1/UE 2/TD", "S1/UE 2/TP", "Annales"]
+mots_cles_evaluations = ["partiel", "examen", "contrôle continu", "cc", "tp noté", "oral", "rattrapage"]
+consignes = """
+Un polycopié de CM : gabarit « cours ». Une feuille de TD ou un sujet de TP : gabarit « exercices ».
+Garde les notations et les définitions exactes du cours.
+"""

@@ -1,0 +1,70 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# Configuration de cartable. Copie ce fichier en « config.toml » et adapte-le.
+# Tel quel, il marche tout de suite avec les données factices du dossier exemples/.
+# config.toml et secrets.toml ne partent jamais sur GitHub (voir .gitignore).
+# ─────────────────────────────────────────────────────────────────────────────
+
+# Le dossier où vivent tes cours. Pour l'essai : « demo-cours », ici même. Ensuite : "~/Cours", "~/Documents/L1"…
+dossier = "demo-cours"
+
+# Ta filière : generique, bts-btsa, droit, medecine-pass-las, medecine-externat, licence, but, prepa
+# ou le chemin de ton propre fichier (copie de filieres/vierge.toml), ex. "ma-filiere.toml".
+filiere = "generique"
+
+fuseau = "Europe/Paris"
+
+[planification]
+# Le rendez-vous de la semaine. « cartable planification » te donne les lignes à copier.
+jour = "vendredi"                                  # lundi … dimanche
+heure = "13:00"
+relances = ["15:00", "17:00", "19:00", "21:00"]    # si l'ordinateur était éteint ou la source en panne
+
+[notification]
+type = "aucune"                  # "aucune" pour l'essai ; "ntfy" (appli gratuite, sans compte) pour être prévenu
+serveur = "https://ntfy.sh"
+# Avec "ntfy", « cartable init » crée secrets.toml avec un nom de canal tiré au hasard : c'est un secret.
+
+[regles]
+calculs_dans_quiz = false        # true : autorise les questions de calcul dans les quiz
+exercices_papier = "classeur"    # "classeur" : la fiche renvoie à ton classeur ; "recopier" : elle recopie l'énoncé
+max_fiches_par_session = 3       # nombre de fiches que Claude écrit d'un coup (ménage ton quota)
+max_caracteres_par_cours = 40000 # un cours plus long est lu en plusieurs fois
+anciennete_max_jours = 30        # ignore les documents en ligne plus vieux (évite d'aspirer tout le semestre)
+
+# ── Tes matières ─────────────────────────────────────────────────────────────
+# « si » est cherché dans le nom de la matière, du prof et du fichier (sans tenir compte des accents ni des majuscules).
+# La première règle qui correspond gagne. Sans règle, le dossier porte le nom donné par la plateforme.
+[[matieres]]
+si = "biologie"
+dossier = "Biologie"
+
+# [[matieres]]
+# si = "dupont"                  # tous les cours de ce prof…
+# dossier = "S1/Droit civil/CM"  # …vont dans ce dossier (les sous-dossiers sont permis)
+
+# ── Tes sources : un bloc [[connecteurs]] par source, « actif » pour l'allumer ou l'éteindre ──────────
+
+[[connecteurs]]
+type = "ical"                    # emploi du temps (ADE, Hyperplanning, Celcat, Google Agenda…)
+actif = true
+source = "exemples/emploi-du-temps-factice.ics"
+# En vrai : mets  ical_url = "https://…"  dans secrets.toml, et ici  source = "secret:ical_url"
+
+[[connecteurs]]
+type = "dossier"                 # import manuel : tu déposes les fichiers, cartable les range
+actif = true
+depot = "exemples/depot"         # en vrai : "~/Cours/A-RANGER"
+
+[[connecteurs]]
+type = "moodle"                  # Moodle par son API officielle (marche aussi derrière CAS / SSO)
+actif = false
+url = "https://moodle.ton-universite.fr"
+jeton = "secret:moodle_jeton"    # obtenu avec « cartable moodle-jeton »
+# cours = ["Droit civil"]        # ne garder que ces cours
+# ignorer = ["Forum", "Vie étudiante"]
+
+[[connecteurs]]
+type = "navigateur"              # ENT sans API : Claude lit le site dans ton navigateur (consomme du quota)
+actif = false
+url = "https://ton-etablissement.exemple.fr"
+recette = "claude/recettes/net-ypareo.md"

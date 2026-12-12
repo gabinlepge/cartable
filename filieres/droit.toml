@@ -1,0 +1,34 @@
+# Licence de droit. Cours magistraux (CM) en amphi, travaux dirigés (TD) avec une plaquette par séance,
+# exercices types : fiche d'arrêt, commentaire d'arrêt, cas pratique, dissertation. Galops d'essai en cours de semestre.
+herite = "generique"
+nom = "Droit (licence)"
+description = "CM / TD par matière, fiches d'arrêt, méthodologie, galops d'essai et partiels."
+# Adapte les matières à ton semestre : ce ne sont que des exemples.
+dossiers = [
+  "S1/Droit civil/CM", "S1/Droit civil/TD", "S1/Droit civil/Arrets",
+  "S1/Droit constitutionnel/CM", "S1/Droit constitutionnel/TD",
+  "S1/Introduction au droit/CM",
+  "Methodologie", "Galops et annales",
+]
+mots_cles_evaluations = ["galop", "partiel", "examen", "colle", "oral", "contrôle continu"]
+consignes = """
+Cite les textes et les arrêts exactement comme dans le cours (juridiction, date, numéro), titres d'arrêts en italique.
+Distingue le principe, ses exceptions et les controverses. N'invente aucune jurisprudence.
+Une décision de justice seule (arrêt à ficher) : gabarit « arret ». Une plaquette de TD : gabarit « exercices ».
+Quiz : définitions, conditions, distinctions ; pas de cas pratique à rédiger.
+"""
+
+[gabarits.arret]
+quand = "une décision de justice à ficher (fiche d'arrêt)"
+quiz_min = 3
+quiz_max = 6
+sections = [
+  { cle = "essentiel", titre = "Références et intérêt de l'arrêt", type = "points", obligatoire = true, aide = "juridiction, formation, date, thème" },
+  { cle = "faits", titre = "Faits", type = "points", obligatoire = true, aide = "qualifiés juridiquement, dans l'ordre" },
+  { cle = "procedure", titre = "Procédure", type = "points", obligatoire = true, aide = "qui assigne qui, décisions successives" },
+  { cle = "pretentions", titre = "Prétentions et moyens des parties", type = "points" },
+  { cle = "probleme", titre = "Problème de droit", type = "points", obligatoire = true, aide = "une question, générale et abstraite" },
+  { cle = "solution", titre = "Solution", type = "renvois", obligatoire = true, aide = "cassation ou rejet, visa, attendu de principe cité exactement" },
+  { cle = "portee", titre = "Portée", type = "points", aide = "seulement ce que le cours ou la plaquette en dit" },
+  { cle = "points_a_revoir", titre = "Points à revoir", type = "points", obligatoire = true },
+]

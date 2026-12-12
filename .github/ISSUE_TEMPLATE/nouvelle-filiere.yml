@@ -1,0 +1,31 @@
+name: Nouvelle filière
+description: Proposer un modèle d'arborescence et de fiches pour une filière
+title: "[filière] "
+labels: ["filiere"]
+body:
+  - type: input
+    id: filiere
+    attributes: { label: "Filière et année", placeholder: "L2 psychologie, école d'ingénieurs, IFSI, STAPS…" }
+    validations: { required: true }
+  - type: textarea
+    id: organisation
+    attributes:
+      label: Comment tes cours sont organisés
+      description: "UE, semestres, CM / TD / TP, stages… et comment tu ranges tes dossiers aujourd'hui."
+    validations: { required: true }
+  - type: textarea
+    id: evaluations
+    attributes:
+      label: Comment tu es évalué·e
+      description: "QCM, partiels, oraux, dossiers… et les mots qui apparaissent dans ton emploi du temps (galop, colle, DS…)."
+  - type: textarea
+    id: fiche
+    attributes:
+      label: À quoi ressemble une bonne fiche chez toi
+      description: "Les rubriques dont tu as besoin (ex. en droit : faits, procédure, problème de droit, solution, portée)."
+  - type: checkboxes
+    id: aide
+    attributes:
+      label: Tu peux aider ?
+      options:
+        - label: Je propose le fichier filieres/ma-filiere.toml (copie de vierge.toml)
