@@ -185,3 +185,31 @@ def test_source_en_panne_pas_de_cloture_et_relance_possible(faire_cfg, tmp_path,
     (tmp_path / "absent.ics").write_text("BEGIN:VCALENDAR\nEND:VCALENDAR\n", encoding="utf-8")  # la source revient
     main(["--config", str(cfg.chemin), "hebdo"])
     assert cfg.deja_fait(cfg.semaine())
+
+
+def test_quiz_rates_matiere_revu_et_markdown(faire_cfg, tmp_path):
+    shutil.copy(RACINE / "exemples" / "emploi-du-temps-factice.ics", tmp_path / "edt.ics")
+    faux_pdf(tmp_path / "depot" / "Biologie" / "2026-01-12 La photosynthèse.pdf", PAGES)
+    cfg = faire_cfg(CONFIG + "[regles]\nfiches_markdown = true\n")
+    collecte.collecter(cfg)
+    cours = "Sciences/Biologie/2026-01-12_la-photosynthese.pdf"
+    code, msg = fiche.creer(cfg, fiche_json(tmp_path, cours))
+    assert code == 0, msg
+    md = (cfg.dossier / "Sciences/Biologie/Fiches/2026-01-12_la-photosynthese.md").read_text(encoding="utf-8")
+    titres = [l[3:] for l in md.splitlines() if l.startswith("## ")]
+    assert titres == ["L'essentiel", "À relire", "À refaire", "Points à revoir", "Quiz"] and "Réponse" not in md
+    k = (cfg.dossier / "Sciences/Biologie/Fiches/Corriges/2026-01-12_la-photosynthese-corrige.md").read_text(encoding="utf-8")
+    assert k.count("Réponse : ") == 5
+
+    qs = quiz.preparer(cfg)
+    assert quiz.preparer(cfg, matiere="maths") == [] and len(quiz.preparer(cfg, matiere="biolo")) == 5
+    rep = tmp_path / "r.json"
+    rep.write_text(json.dumps({"reponses": [{"id": q["id"], "juste": i not in (1, 3)} for i, q in enumerate(qs)]}))
+    quiz.enregistrer(cfg, rep)
+    rates = quiz.preparer(cfg, rates=True)
+    assert [q["id"] for q in rates] == [qs[1]["id"], qs[3]["id"]] and all(q["rappel"] for q in rates)
+    assert quiz.marquer_revu(cfg, [qs[1]["id"]])["questions_a_revoir"] == 1
+    assert [q["id"] for q in quiz.preparer(cfg, rates=True)] == [qs[3]["id"]]
+    assert qs[3]["id"] in "\n".join(p.text for p in docx.Document(cfg.dossier / "00-A-REVOIR.docx").paragraphs)
+    with pytest.raises(SystemExit):
+        quiz.marquer_revu(cfg, ["inconnu#1"])

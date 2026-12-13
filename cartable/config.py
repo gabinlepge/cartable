@@ -15,6 +15,7 @@ REGLES = {
     "max_fiches_par_session": 3,       # pour ménager le quota Claude
     "max_caracteres_par_cours": 40000, # au-delà, extraire coupe et le dit
     "anciennete_max_jours": 30,        # on ignore les documents plus vieux (évite d'aspirer tout un semestre)
+    "fiches_markdown": False,          # True : écrit aussi chaque fiche et son corrigé en .md (Obsidian, Notion…)
 }
 
 

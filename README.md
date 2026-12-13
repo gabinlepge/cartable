@@ -80,7 +80,7 @@ Tout se règle dans `config.toml`, un fichier texte commenté ligne par ligne. L
 | `[planification]` | le rendez-vous de la semaine | `jour = "vendredi"`, `heure = "13:00"` |
 | `[[matieres]]` | dans quel dossier va quelle matière | `si = "civil"`, `dossier = "S1/Droit civil/CM"` |
 | `[[connecteurs]]` | d'où viennent tes cours | voir ci-dessous |
-| `[regles]` | calculs dans les quiz, nombre de fiches par session… | `max_fiches_par_session = 3` |
+| `[regles]` | calculs dans les quiz, nombre de fiches par session, fiches en Markdown pour Obsidian ou Notion… | `fiches_markdown = true` |
 
 Après chaque changement : `cartable init` (crée les dossiers qui manquent, ne supprime rien) puis `cartable verifier`.
 
@@ -125,6 +125,8 @@ Claude Code, depuis n'importe quel dossier :
 - « fiches » : Claude écrit les fiches des cours déjà rangés (3 par session par défaut).
 - « récupère mes cours » : la routine complète, collecte comprise.
 - « quiz » : il t'interroge sur tes fiches, une question à la fois.
+- « quiz sur mes ratés » ou « quiz de biologie » : seulement ce que tu as raté, ou une seule matière.
+- « j'ai revu la question 3 de la photosynthèse » : elle sort de `00-A-REVOIR` sans repasser le quiz.
 - « à revoir » : il te montre ce que tu as raté.
 
 Claude suit [claude/PROCEDURE.md](claude/PROCEDURE.md), une page courte. Tu peux la lire pour savoir exactement ce qu'il fait.

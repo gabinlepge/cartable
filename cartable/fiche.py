@@ -160,6 +160,41 @@ def construire_corrige(c, gab, P):
     return d
 
 
+def en_tete_md(c, sous_titre):
+    infos = " · ".join(x for x in (c.get("matiere"), c.get("prof"), f"séance du {jour_fr(c.get('date'))}") if x)
+    return [f"# {c['titre']}", "", infos, "", f"*Cours : {c['source']}*", "", f"**{sous_titre}**", ""]
+
+
+def fiche_md(c, gab, P):
+    """Même contenu que construire(), en Markdown (les *italiques* du JSON sont déjà du Markdown)."""
+    l = en_tete_md(c, "Fiche de révision")
+    for s in gab["sections"]:
+        items = c.get("sections", {}).get(s["cle"], [])
+        if not items and "vide" not in s:
+            continue
+        l += ["#" * (s.get("niveau", 1) + 1) + " " + s["titre"], ""]
+        l += [s["intro"], ""] if s.get("intro") else []
+        l += [s["vide"]] if not items else []
+        for x in items:
+            if s["type"] == "points":
+                l.append(f"- {x}")
+            elif s["type"] == "definitions":
+                l.append(f"- **{x[0]}** : {x[1]}")
+            else:
+                l.append(f"- **{P} {x['page']} :** {x['texte']}" if "page" in x else f"- {x['texte']}")
+        l.append("")
+    l += [f"## {gab.get('titre_quiz', 'Quiz')}", "", "Réponds sans regarder le cours. Le corrigé est dans Fiches/Corriges/.", ""]
+    l += [f"{i}. {q['q']}  ({q['type']})" for i, q in enumerate(c["quiz"], 1)]
+    return "\n".join(l) + "\n"
+
+
+def corrige_md(c, gab, P):
+    l = en_tete_md(c, "Corrigé du quiz")
+    for i, q in enumerate(c["quiz"], 1):
+        l += [f"**{i}. {q['q']}**", "", f"Réponse : {q['reponse']}", "", f"Pourquoi : {q['pourquoi']} ({ou_relire(c, gab, q, P)})", ""]
+    return "\n".join(l)
+
+
 def sauver(doc, chemin):
     chemin.parent.mkdir(parents=True, exist_ok=True)
     with chemin.open("xb") as f:  # refuse d'écraser
@@ -203,17 +238,21 @@ def creer(cfg, fichier_json, apercu=None):
     if bloquantes:
         return 1, "FICHE NON CRÉÉE, à corriger :\n- " + "\n- ".join(bloquantes)
     fiche, corrige, copie = chemins(cfg, source, apercu)
-    for p in (fiche, corrige, copie):
+    md = [fiche.with_suffix(".md"), corrige.with_suffix(".md")] if cfg.regles["fiches_markdown"] else []
+    for p in (fiche, corrige, copie, *md):
         if p.exists():
             return 1, f"FICHE NON CRÉÉE : {p} existe déjà (rien n'a été écrasé)"
     P = unite(source)
     sauver(construire(c, gab, P), fiche)
     sauver(construire_corrige(c, gab, P), corrige)
+    for chemin, texte in zip(md, (fiche_md(c, gab, P), corrige_md(c, gab, P))):
+        with chemin.open("x", encoding="utf-8") as f:  # refuse d'écraser
+            f.write(texte)
     copie.parent.mkdir(parents=True, exist_ok=True)
     with copie.open("x", encoding="utf-8") as f:  # le quiz relit ce fichier
         json.dump(c, f, ensure_ascii=False, indent=1)
     relecture = controler(fiche, corrige, c, gab)
     return (1 if relecture["problemes"] else 0), json.dumps(
-        {"fiche": str(fiche), "corrige": str(corrige), "relecture": relecture, "avertissements": erreurs,
+        {"fiche": str(fiche), "corrige": str(corrige), **({"markdown": [str(m) for m in md]} if md else {}), "relecture": relecture, "avertissements": erreurs,
          "note": "« titres » ne liste que les grandes parties ; les sous-parties (vocabulaire…) sont dans la fiche."},
         ensure_ascii=False, indent=1)

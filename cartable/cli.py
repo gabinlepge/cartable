@@ -184,9 +184,13 @@ def main(argv=None):
         (["genre"], {"choices": ["a_faire", "anomalies"]}), (["texte"], {}))
     cmd("cloture", lambda c, a: montrer(collecte.cloturer(c)), "récap de la semaine, marque « fait », notification")
     cmd("hebdo", hebdo, "collecte + cloture (pour cron ou le planificateur Windows)")
-    cmd("quiz-preparer", lambda c, a: montrer(quiz.preparer(c, a.nombre)), "questions à poser (JSON)",
-        (["--nombre"], {"type": int, "help": "limite le nombre de nouvelles questions"}))
+    cmd("quiz-preparer", lambda c, a: montrer(quiz.preparer(c, a.nombre, a.rates, a.matiere)), "questions à poser (JSON)",
+        (["--nombre"], {"type": int, "help": "limite le nombre de nouvelles questions"}),
+        (["--rates"], {"action": "store_true", "help": "seulement les questions de 00-A-REVOIR"}),
+        (["--matiere"], {"help": "seulement cette matière (un bout du nom suffit)"}))
     cmd("quiz-enregistrer", lambda c, a: montrer(quiz.enregistrer(c, a.json)), "enregistre un quiz terminé", (["json"], {}))
+    cmd("quiz-revu", lambda c, a: montrer(quiz.marquer_revu(c, a.ids)), "sort des questions de 00-A-REVOIR sans quiz",
+        (["ids"], {"nargs": "+", "help": "n° indiqués dans 00-A-REVOIR, ex. 2026-01-12_cours#3"}))
     cmd("a-revoir", lambda c, a: montrer(quiz.faire_a_revoir(c)), "refait 00-A-REVOIR.docx")
     cmd("planification", planification, "lignes à copier pour programmer le rendez-vous de la semaine")
     cmd("moodle-jeton", moodle_jeton, "obtient ton jeton Moodle (à lancer toi-même, dans ton terminal)",

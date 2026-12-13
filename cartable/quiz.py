@@ -13,6 +13,7 @@ from pathlib import Path
 
 from cartable.fiche import ecrire, gabarit_de, jour_fr, nouveau_doc, puce, titre
 from cartable.extraire import unite
+from cartable.config import sans_accent
 
 
 def fiches(cfg):
@@ -47,13 +48,22 @@ def ou_relire(cfg, q):
     return f"{unite(f['source'])} {q['page']} de {f['source']}"
 
 
-def preparer(cfg, nombre=None):
-    qs = fiches(cfg)
-    deja = {r["id"] for quiz in passes(cfg) for r in quiz["reponses"]}
-    nouvelles = [q for i, q in qs.items() if i not in deja]
-    if nombre:
-        nouvelles = nouvelles[:nombre]
-    rappels = [qs[i] for i in a_revoir(cfg) if i in qs][-2:]  # 1 ou 2 notions ratées, pour les revoir dans la durée
+def de_la_matiere(q, matiere):
+    return not matiere or sans_accent(matiere) in sans_accent(q["fiche"].get("matiere") or "")
+
+
+def preparer(cfg, nombre=None, rates=False, matiere=None):
+    """Nouvelles questions + 1 ou 2 rappels ; avec rates=True, seulement ce qui est dans 00-A-REVOIR."""
+    qs = {i: q for i, q in fiches(cfg).items() if de_la_matiere(q, matiere)}
+    ratees = [qs[i] for i in a_revoir(cfg) if i in qs]
+    if rates:
+        nouvelles, rappels = [], ratees[:nombre] if nombre else ratees
+    else:
+        deja = {r["id"] for quiz in passes(cfg) for r in quiz["reponses"]}
+        nouvelles = [q for i, q in qs.items() if i not in deja]
+        if nombre:
+            nouvelles = nouvelles[:nombre]
+        rappels = ratees[-2:]  # 1 ou 2 notions ratées, pour les revoir dans la durée
     return [{k: q.get(k) for k in ("id", "q", "type", "reponse", "pourquoi", "page")}
             | {"matiere": q["fiche"].get("matiere"), "ou_relire": ou_relire(cfg, q), "rappel": q in rappels}
             for q in nouvelles + rappels]
@@ -88,6 +98,21 @@ def enregistrer(cfg, fichier):
             f.write("# Résultats des quiz\n")
         f.write("\n".join(md) + "\n")
     return {"score": f"{total[0]}/{total[1]}"} | faire_a_revoir(cfg)
+
+
+def marquer_revu(cfg, ids):
+    """Sort des questions de 00-A-REVOIR sans repasser le quiz. Ajoute un fichier, ne modifie aucun ancien."""
+    qs = fiches(cfg)
+    inconnus = [i for i in ids if i not in qs]
+    if inconnus:
+        raise SystemExit(f"questions inconnues : {inconnus}")
+    maintenant = cfg.maintenant()
+    (cfg.suivi / "quiz").mkdir(parents=True, exist_ok=True)
+    # « _revu » se range après un quiz de la même seconde : la mise à jour passe en dernier
+    with (cfg.suivi / "quiz" / f"{maintenant:%Y-%m-%d_%H%M%S}_revu.json").open("x", encoding="utf-8") as f:
+        json.dump({"date": f"{maintenant:%Y-%m-%d %H:%M}", "revu": True,
+                   "reponses": [{"id": i, "juste": True, "revu": True} for i in ids]}, f, ensure_ascii=False, indent=1)
+    return faire_a_revoir(cfg)
 
 
 def faire_a_revoir(cfg):
@@ -127,7 +152,7 @@ def faire_a_revoir(cfg):
         titre(d, "Points à revoir", 2)
         for q in liste:
             n, quand = rates[q["id"]]
-            puce(d, f"{q['q']} (raté {n} fois, dernière fois le {quand})")
+            puce(d, f"{q['q']} (raté {n} fois, dernière fois le {quand} ; n° {q['id']})")
 
     cible = cfg.dossier / "00-A-REVOIR.docx"
     if cible.exists():  # l'ancienne version est mise de côté, jamais écrasée

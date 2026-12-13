@@ -26,6 +26,7 @@ serveur = "https://ntfy.sh"
 
 [regles]
 calculs_dans_quiz = false        # true : autorise les questions de calcul dans les quiz
+fiches_markdown = false          # true : écrit aussi les fiches en .md, pour Obsidian ou Notion
 exercices_papier = "classeur"    # "classeur" : la fiche renvoie à ton classeur ; "recopier" : elle recopie l'énoncé
 max_fiches_par_session = 3       # nombre de fiches que Claude écrit d'un coup (ménage ton quota)
 max_caracteres_par_cours = 40000 # un cours plus long est lu en plusieurs fois
