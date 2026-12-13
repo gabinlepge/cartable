@@ -197,6 +197,12 @@ appartiennent à tes enseignants : garde-les pour toi, ne les publie pas.
   mais elles peuvent se tromper : en cas de doute, c'est le cours qui a raison.
 - Les fiches sont en Word (.docx). Pages, LibreOffice et Google Docs les ouvrent.
 
+## Responsabilité
+
+cartable est fourni tel quel, sans garantie (voir la [licence](LICENSE)). Chacun l'utilise sur ses propres comptes et
+reste responsable de respecter le règlement de son établissement et les conditions d'utilisation de ses plateformes.
+Relis toujours une fiche avant de t'en servir pour réviser : elle peut contenir des erreurs.
+
 ## Licence
 
 [MIT](LICENSE). Tu peux forker, modifier et redistribuer. Pour contribuer : [CONTRIBUTING.md](CONTRIBUTING.md).
